@@ -15,6 +15,14 @@ class Transaction extends Model
         return $stmt->fetchAll();
     }
 
+    public function getTransactionsTotal(array $transactions): float
+    {
+        return array_sum(array_map(
+            fn ($transaction) => (float) $transaction['transaction_amount'],
+            $transactions
+        ));
+    }
+
     public function importCSV(string $filename): void
     {
         if (($file = fopen($filename, "r")) === false) {

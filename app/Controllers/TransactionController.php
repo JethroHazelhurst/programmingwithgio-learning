@@ -4,7 +4,6 @@ declare(strict_types = 1);
 
 namespace App\Controllers;
 
-use App\App;
 use App\View;
 use App\Models\Transaction;
 
@@ -12,16 +11,12 @@ class TransactionController
 {
     public function index(): View
     {
-        $transactions = (new Transaction)->getTransactions();
-
-        $total = array_sum(array_map(
-            fn ($transaction) => (float) $transaction['transaction_amount'],
-            $transactions
-        ));
-
+        $transaction = new Transaction();
+        $transactions = $transaction->getTransactions();
+        
         return View::make('transactions/index', [
             'transactions' => $transactions,
-            'total'        => $total,
+            'total'        => $transaction->getTransactionsTotal($transactions)
         ]);
     }
 
@@ -36,9 +31,7 @@ class TransactionController
             die("CSV upload failed.");
         }
 
-        $filename = $_FILES["file"]["tmp_name"];
-
-        (new Transaction())->importCSV($filename);
+        (new Transaction())->importCSV($_FILES["file"]["tmp_name"]);
 
         header("Location: /transactions");
         exit;

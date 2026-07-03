@@ -29,9 +29,9 @@
                         <td><?= $transaction['transaction_check'] ?></td>
                         <td><?= $transaction['transaction_description'] ?></td>
                         <?php if ($transaction['transaction_amount'] > 0) : ?>
-                            <td style="color: green"><?= $transaction['transaction_amount'] ?></td>
+                            <td style="color: green">$<?= $transaction['transaction_amount'] ?></td>
                         <?php else : ?>
-                            <td style="color: red"><?= $transaction['transaction_amount'] ?></td>
+                            <td style="color: red"><?= str_replace('-', '-$', $transaction['transaction_amount']) ?></td>
                         <?php endif; ?>
                         <td>
                             <?= htmlspecialchars((new DateTime($transaction['transaction_date']))->format('M j, Y')) ?>
