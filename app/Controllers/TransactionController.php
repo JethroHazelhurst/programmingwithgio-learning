@@ -4,14 +4,24 @@ declare(strict_types = 1);
 
 namespace App\Controllers;
 
+use App\App;
 use App\View;
+use App\Models\Transaction;
 
 class TransactionController
 {
     public function index(): View
     {
+        $transactions = (new Transaction)->getTransactions();
+
+        $total = array_sum(array_map(
+            fn ($transaction) => (float) $transaction['transaction_amount'],
+            $transactions
+        ));
+
         return View::make('transactions/index', [
-            'transactions' => [1, 2, 3]
+            'transactions' => $transactions,
+            'total'        => $total,
         ]);
     }
 
@@ -22,15 +32,15 @@ class TransactionController
 
     public function saveTransactionCSV()
     {
-        var_dump($_FILES);
+        if (!isset($_FILES["file"]) || $_FILES["file"]["error"] !== UPLOAD_ERR_OK) {
+            die("CSV upload failed.");
+        }
+
         $filename = $_FILES["file"]["tmp_name"];
 
-        $transactionModel = new Transaction();
+        (new Transaction())->importCSV($filename);
 
-        $transaction->saveTransactionCSV();
-        // form post data here
-        // fgetcsv
-        // loop
-        // header if successful back to transactions index
+        header("Location: /transactions");
+        exit;
     }
 }

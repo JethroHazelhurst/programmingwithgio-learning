@@ -10,9 +10,48 @@
     <body>
 
         <a href="/transactions/upload">Upload transactions</a>
-        <?php foreach ($transactions as $transaction) : ?>
-            <?=  $transaction ?>
-        <?php endforeach; ?>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Check</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <?php foreach ($transactions as $transaction) : ?>
+                    <tr>
+                        <td><?= $transaction['transaction_id'] ?></td>
+                        <td><?= $transaction['transaction_check'] ?></td>
+                        <td><?= $transaction['transaction_description'] ?></td>
+                        <?php if ($transaction['transaction_amount'] > 0) : ?>
+                            <td style="color: green"><?= $transaction['transaction_amount'] ?></td>
+                        <?php else : ?>
+                            <td style="color: red"><?= $transaction['transaction_amount'] ?></td>
+                        <?php endif; ?>
+                        <td>
+                            <?= htmlspecialchars((new DateTime($transaction['transaction_date']))->format('M j, Y')) ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="3"><strong>Total</strong></td>
+                    <td>
+                        <strong>
+                            <?= htmlspecialchars(number_format((float) $total, 2)) ?>
+                        </strong>
+                    </td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
 
     </body>
 </html>
