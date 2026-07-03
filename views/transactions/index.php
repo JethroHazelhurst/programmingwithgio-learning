@@ -9,9 +9,10 @@
     </head>
     <body>
 
+        <a href="/transactions/upload">Upload transactions</a>
         <?php foreach ($transactions as $transaction) : ?>
             <?=  $transaction ?>
         <?php endforeach; ?>
-        
+
     </body>
 </html>

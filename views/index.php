@@ -9,5 +9,6 @@
     </head>
     <body>
         Home Page
+        <a href="/transactions">View transactions</a>
     </body>
 </html>

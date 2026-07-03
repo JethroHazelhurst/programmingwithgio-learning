@@ -19,8 +19,10 @@ define('VIEW_PATH', __DIR__ . '/../views');
 $router = new Router();
 
 $router
-    ->get('/', [HomeController::class, 'index'])
-    ->get('/transactions', [TransactionController::class, 'index']);
+    ->get('/',                     [HomeController::class, 'index'])
+    ->get('/transactions',         [TransactionController::class, 'index'])
+    ->get('/transactions/upload',  [TransactionController::class, 'uploadTransactionCSV'])
+    ->post('/transactions/upload', [TransactionController::class, 'saveTransactionCSV']);
 
 (new App(
     $router,
