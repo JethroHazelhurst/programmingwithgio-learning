@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\View;
 use App\Models\Transaction;
+use App\Services\TransactionCsvImporter;
 
 class TransactionController
 {
@@ -31,7 +32,7 @@ class TransactionController
             die("CSV upload failed.");
         }
 
-        (new Transaction())->importCSV($_FILES["file"]["tmp_name"]);
+        (new TransactionCsvImporter(new Transaction()))->import($_FILES["file"]["tmp_name"]);
 
         header("Location: /transactions");
         exit;
