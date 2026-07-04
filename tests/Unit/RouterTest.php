@@ -6,7 +6,6 @@ namespace Tests\Unit;
 
 use App\Exceptions\RouteNotFoundException;
 use App\Router;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class RouterTest extends TestCase
