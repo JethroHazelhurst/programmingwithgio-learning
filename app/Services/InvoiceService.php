@@ -12,7 +12,7 @@ class InvoiceService
         private EmailService $emailService
     ) {
     }
-    public function process(array $customer, float $amount): bool
+    public function process(array $customer, float $amount)
     {
         // 1. calculate sales tax
         $tax = $this->salesTaxService->calculate($amount, $customer);
@@ -25,6 +25,7 @@ class InvoiceService
         // 3. send receipt
         $this->emailService->send($customer, 'receipt');
 
-        return true;
+        return "Invoice created";
+        // return true;
     }
 }
