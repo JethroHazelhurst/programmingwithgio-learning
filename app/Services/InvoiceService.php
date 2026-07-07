@@ -8,7 +8,7 @@ class InvoiceService
 {
     public function __construct(
         private SalesTaxService $salesTaxService,
-        private PaymentGatewayService $gatewayService,
+        private PaymentGatewayServiceInterface $gatewayService,
         private EmailService $emailService
     ) {
     }
