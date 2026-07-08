@@ -17,4 +17,27 @@ class ContainerTest extends TestCase
 
         $this->container = new Container();
     }
+
+    /** @test */
+    public function itGetsAClassWithNoDependencies()
+    {
+        $class = new class {
+            public function doSomething(): string
+            {
+                return 'done';
+            }
+        };
+
+        $this->assertSame($class, $this->container->get($class::class));
+    }
+
+    // public function itGetsAClassWithDependencies()
+    // {
+
+    // }
+
+    // public function itSetsAManualBinding()
+    // {
+    
+    // }
 }
