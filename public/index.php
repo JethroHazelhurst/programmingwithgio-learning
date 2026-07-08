@@ -5,6 +5,7 @@ declare(strict_types = 1);
 use App\App;
 use App\Config;
 use App\Container;
+use App\Controllers\GeneratorExampleController;
 use App\Controllers\HomeController;
 use App\Controllers\TransactionController;
 use App\Router;
@@ -21,10 +22,11 @@ $container = new Container();
 $router = new Router($container);
 
 $router
-    ->get('/',                     [HomeController::class,        'index'])
-    ->get('/transactions',         [TransactionController::class, 'index'])
-    ->get('/transactions/upload',  [TransactionController::class, 'uploadTransactionCSV'])
-    ->post('/transactions/upload', [TransactionController::class, 'saveTransactionCSV']);
+    ->get('/',                     [HomeController::class,             'index'])
+    ->get('/transactions',         [TransactionController::class,      'index'])
+    ->get('/transactions/upload',  [TransactionController::class,      'uploadTransactionCSV'])
+    ->post('/transactions/upload', [TransactionController::class,      'saveTransactionCSV'])
+    ->get('/examples/generator',   [GeneratorExampleController::class, 'index']);
 
 (new App(
     $container,
