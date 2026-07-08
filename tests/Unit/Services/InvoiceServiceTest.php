@@ -20,7 +20,7 @@ class InvoiceServiceTest extends TestCase
         $emailServiceMock    = $this->createMock(EmailService::class);
 
         // This is "stubbing"
-        $gatewayServiceMock->method('charge')->willReturn('true');
+        $gatewayServiceMock->method('charge')->willReturn(true);
 
         // given invoice service
         $invoiceService = new InvoiceService(
@@ -47,12 +47,12 @@ class InvoiceServiceTest extends TestCase
         $emailServiceMock    = $this->createMock(EmailService::class);
 
         // This is "stubbing"
-        $gatewayServiceMock->method('charge')->willReturn('true');
+        $gatewayServiceMock->method('charge')->willReturn(true);
 
         $emailServiceMock
             ->expects($this->once())
             ->method('send')
-            ->with(['name' => 'Gio'], 'reciept');
+            ->with(['name' => 'Gio'], 'receipt');
 
 
         // given invoice service

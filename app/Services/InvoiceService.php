@@ -25,7 +25,7 @@ class InvoiceService
         // 3. send receipt
         $this->emailService->send($customer, 'receipt');
 
-        return "Invoice created";
-        // return true;
+        // return "Invoice created";
+        return true;
     }
 }

@@ -6,7 +6,7 @@ namespace App\Services;
 
 class PaymentGatewayService implements PaymentGatewayServiceInterface
 {
-    private string $test = 'test'; 
+    // private string $test = 'test'; 
     public function charge(array $customer, float $amount, float $tax): bool
     {
         // sleep(1);
