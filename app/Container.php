@@ -64,23 +64,6 @@ class Container implements ContainerInterface
         if (! $parameters) {
             return new $id;
         }
-
-        // echo '<h2>Parameters:</h2><br>';
-        // echo "<pre>";
-        // var_dump($parameters);
-        // echo "</pre>";
-
-        // echo "<pre>";
-        // var_dump($parameters[0]->getName());
-        // var_dump($parameters[0]->getType());
-        // var_dump($parameters[0]->getType()->isBuiltin());
-        // var_dump($parameters[1]->getName());
-        // var_dump($parameters[1]->getType());
-        // var_dump($parameters[1]->getType()->isBuiltin());
-        // var_dump($parameters[1]->getType());
-        // var_dump($parameters[2]->getName());
-        // var_dump($parameters[2]->getType()->isBuiltin());
-        // echo "</pre>";
     
         // 4. If the constructor parameter is a class then try to resolve that class using the container
         $dependencies = array_map(
