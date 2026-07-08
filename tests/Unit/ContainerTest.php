@@ -73,7 +73,7 @@ class ContainerTest extends TestCase
     }
 
     /** @test */
-    public function itSetsAStringDependencyBinding(): void
+    public function itResolvesAStringBinding(): void
     {
         $this->container->set(Dependency1Interface::class, Dependency1::class);
 
@@ -86,8 +86,8 @@ class ContainerTest extends TestCase
     /** @test */
     public function itSetsACallableDependencyBinding(): void
     {
-        $this->container->set(Dependency1Interface::class, function() {
-            return new Dependency1();
+        $this->container->set(Dependency1Interface::class, function(Container $c): Dependency1Interface {
+            return $c->get(Dependency1::class);
         });
 
         $resolved = $this->container->get(Dependency1Interface::class);
@@ -96,21 +96,11 @@ class ContainerTest extends TestCase
     }
 
     /** @test */
-    public function itResolvesADependencyBinding(): void
-    {
-        $this->container->set(Dependency1Interface::class, Dependency1::class);
-
-        $resolved = $this->container->get(Dependency1Interface::class);
-
-        $this->assertInstanceOf(Dependency1::class, $resolved);
-    }
-
-    /** @test */
-    public function itThrowsAnExceptionIfTryingToResolveAnUnboundInterface(): void
+    public function itThrowsAnExceptionIfNotInstantiable(): void
     {
         $this->expectException(ContainerException::class);
 
-        $resolved = $this->container->get(Dependency1Interface::class);
+        $this->container->get(Dependency1Interface::class);
     }
 
     /** @test */
