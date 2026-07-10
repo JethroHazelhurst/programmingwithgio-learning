@@ -21,6 +21,16 @@ define('VIEW_PATH', __DIR__ . '/../views');
 $container = new Container();
 $router = new Router($container);
 
+$router->registerRoutesFromControllerAttributes([
+    GeneratorExampleController::class,
+    HomeController::class,
+    TransactionController::class
+]);
+
+echo '<pre>';
+print_r($router->routes());
+echo '</pre>';
+
 $router
     ->get('/',                     [HomeController::class,             'index'])
     ->get('/transactions',         [TransactionController::class,      'index'])

@@ -4,8 +4,11 @@ declare(strict_types = 1);
 
 namespace App\Controllers;
 
-use App\View;
+use App\Attributes\Get;
+use App\Attributes\Post;
+use App\Attributes\Put;
 use App\Services\InvoiceService;
+use App\View;
 
 class HomeController
 {
@@ -13,6 +16,7 @@ class HomeController
     {
     }
 
+    #[Get('/')]
     public function index(): View
     {
         $invoice = $this->invoice->process([], 25);
@@ -20,5 +24,17 @@ class HomeController
         var_dump($invoice);
     
         return View::make('index');
+    }
+
+    #[Post('/', 'post')]
+    public function store()
+    {
+
+    }
+
+    #[Put('/', 'put')]
+    public function update()
+    {
+
     }
 }
