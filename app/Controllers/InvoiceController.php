@@ -8,7 +8,7 @@ use App\Attributes\Get;
 use App\Models\Invoice;
 use App\View;
 
-class HomeController
+class InvoiceController
 {
     #[Get('/invoices')]
     public function index(): View
