@@ -11,6 +11,6 @@ class Get extends Route
 {
     public function __construct(string $routePath)
     {
-        parent::__construct($routePath, 'get');
+        parent::__construct($routePath, HttpMethod::Get);
     }
 }
