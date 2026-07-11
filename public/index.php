@@ -29,9 +29,9 @@ $router->registerRoutesFromControllerAttributes([
     TransactionController::class
 ]);
 
-// echo '<pre>';
-// print_r($router->routes());
-// echo '</pre>';
+echo '<pre>';
+print_r($router->routes());
+echo '</pre>';
 
 $router
     ->get('/',                     [HomeController::class,             'index'])
