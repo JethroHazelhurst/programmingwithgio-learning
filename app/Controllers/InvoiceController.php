@@ -15,7 +15,7 @@ class InvoiceController
     public function index(): View
     {
         return View::make('invoices/index', [
-            'invoices' => (new Invoice())->all(InvoiceStatus::PAID)
+            'invoices' => (new Invoice())->all(InvoiceStatus::Paid)
         ]);
     }
 }
