@@ -7,15 +7,10 @@ namespace App\Controllers;
 use App\Attributes\Get;
 use App\Attributes\Post;
 use App\View;
-use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Mime\Email;
+use Symfony\Component\Mime\Address;
 
 class UserController
 {
-    public function __construct(private MailerInterface $mailer)
-    {  
-    }
-
     #[Get('/users/register')]
     public function create(): View
     {
@@ -44,14 +39,23 @@ class UserController
         Thank you for signing up!
         HTMLBody;
 
-        $message = (new Email())
-            ->from('support@example.com')
-            ->to($email)
-            ->subject('Welcome!')
-            ->attach('This is some attachment', 'attachment.txt')
-            ->text($text)
-            ->html($html);
+        // Storing the email in a database with status 0 - aka, scheduled. Then we call it with a cron-job and send scheduled emails.
+        (new \App\Models\Email)->queue(
+            new Address($email),
+            new Address('support@example.com', 'Support'),
+            'Welcome!',
+            $html,
+            $text
+        );
 
-        $this->mailer->send($message);
+        // $message = (new Email())
+        //     ->from('support@example.com')
+        //     ->to($email)
+        //     ->subject('Welcome!')
+        //     ->attach('This is some attachment', 'attachment.txt')
+        //     ->text($text)
+        //     ->html($html);
+
+        // $this->mailer->send($message);
     }
 }

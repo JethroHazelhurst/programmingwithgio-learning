@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App;
 
 use Symfony\Component\Mailer\Envelope;
-use Symfony\Component\Mailer\Exceptions\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\TransportInterface;
