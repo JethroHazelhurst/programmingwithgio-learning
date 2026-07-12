@@ -42,4 +42,4 @@ $router
     $container,
     $router,
     ['uri' => $_SERVER['REQUEST_URI'], 'method' => $_SERVER['REQUEST_METHOD']]
-))->run();
+))->boot()->run();

@@ -20,10 +20,7 @@ class App
         protected Container $container,
         protected ?Router $router = null,
         protected array $request = []
-    )
-    {
-        
-        $this->boot();
+    ) {
     }
 
     public function boot(): static
@@ -35,7 +32,7 @@ class App
         static::$db = new DB($this->config->db ?? []);
 
         $this->container->set(PaymentGatewayServiceInterface::class, PaymentGatewayService::class);
-        $this->container->set(MailerInterface::class, fn() => new CustomMailer($config->mailer['dsn']));
+        $this->container->set(MailerInterface::class, fn() => new CustomMailer($this->config->mailer['dsn']));
 
         return $this;
     }
