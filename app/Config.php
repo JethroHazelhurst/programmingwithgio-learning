@@ -4,9 +4,6 @@ declare(strict_types = 1);
 
 namespace App;
 
-/**
- * @property-read ?array $db
- */
 class Config
 {
     protected array $config = [];
@@ -21,6 +18,9 @@ class Config
                 'database' => $env['DB_DATABASE'],
                 'driver'   => $env['DB_DRIVER'] ?? 'mysql',
             ],
+            'mailer' => [
+                'dsn' => $env['MAILER_DSN']
+            ]
         ];
     }
 

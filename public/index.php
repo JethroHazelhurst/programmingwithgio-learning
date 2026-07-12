@@ -9,6 +9,7 @@ use App\Controllers\GeneratorExampleController;
 use App\Controllers\HomeController;
 use App\Controllers\InvoiceController;
 use App\Controllers\TransactionController;
+use App\Controllers\UserController;
 use App\Router;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -26,12 +27,13 @@ $router->registerRoutesFromControllerAttributes([
     GeneratorExampleController::class,
     HomeController::class,
     InvoiceController::class,
-    TransactionController::class
+    TransactionController::class,
+    UserController::class
 ]);
 
-echo '<pre>';
-print_r($router->routes());
-echo '</pre>';
+// echo '<pre>';
+// print_r($router->routes());
+// echo '</pre>';
 
 $router
     ->get('/',                     [HomeController::class,             'index'])
