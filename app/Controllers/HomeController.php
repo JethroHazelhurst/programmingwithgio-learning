@@ -22,10 +22,6 @@ class HomeController
     #[Route('/home', HttpMethod::Head)]
     public function index(): View
     {
-        $invoice = $this->invoice->process([], 25);
-
-        var_dump($invoice);
-    
         return View::make('index');
     }
 

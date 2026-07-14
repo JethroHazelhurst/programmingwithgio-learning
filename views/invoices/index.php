@@ -11,10 +11,10 @@
     <tbody>
         <?php foreach ($invoices as $invoice) : ?>
             <tr>
-                <td><?= $invoice->id ?></td>
-                <td><?= $invoice->invoice_number ?></td>
-                <td>£<?= $invoice->amount ?></td>
-                <td><?= \App\Enums\InvoiceStatus::tryFrom($invoice->status)->toString() ?></td>
+                <td><?= $invoice['id'] ?></td>
+                <td><?= $invoice['invoice_number'] ?></td>
+                <td>£<?= $invoice['amount'] ?></td>
+                <td><?= \App\Enums\InvoiceStatus::tryFrom($invoice['status'])->toString() ?></td>
             </tr>
         <?php endforeach; ?>
     </tbody>
