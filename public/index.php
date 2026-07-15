@@ -3,7 +3,7 @@
 declare(strict_types = 1);
 
 use App\App;
-// use App\Container;
+use App\Controllers\CurlController;
 use App\Controllers\GeneratorExampleController;
 use App\Controllers\HomeController;
 use App\Controllers\InvoiceController;
@@ -21,6 +21,7 @@ $container = new Container();
 $router = new Router($container);
 
 $router->registerRoutesFromControllerAttributes([
+    CurlController::class,
     GeneratorExampleController::class,
     HomeController::class,
     InvoiceController::class,
