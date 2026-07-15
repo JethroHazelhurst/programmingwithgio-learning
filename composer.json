@@ -4,7 +4,11 @@
         "vlucas/phpdotenv": "^5.3",
         "psr/container": "^2.0",
         "symfony/mailer": "^6.4",
-        "doctrine/dbal": "^4.2"
+        "doctrine/dbal": "^3.2",
+        "doctrine/orm": "^2.20",
+        "symfony/cache": "^6.4",
+        "doctrine/migrations": "^3.9",
+        "illuminate/database": "^10.49"
     },
     "autoload": {
         "psr-4": {
