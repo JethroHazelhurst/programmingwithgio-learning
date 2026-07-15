@@ -14,8 +14,12 @@ class InvoiceController
     #[Get('/invoices')]
     public function index(): View
     {
+        $invoices = Invoice::query()->get()->toArray();
+
+        var_dump($invoices);
+
         return View::make('invoices/index', [
-            'invoices' => (new Invoice())->all(InvoiceStatus::Paid)
+            'invoices' => $invoices
         ]);
     }
 }

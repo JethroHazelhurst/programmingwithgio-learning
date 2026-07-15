@@ -4,16 +4,16 @@ declare(strict_types = 1);
 
 namespace App;
 
-use App\Config;
 use App\Exceptions\RouteNotFoundException;
 use App\Services\PaymentGatewayService;
 use App\Services\PaymentGatewayServiceInterface;
 use Dotenv\Dotenv;
-use Symfony\Component\Mailer\MailerInterface;
+use Illuminate\Container\Container;
+use Illuminate\Database\Capsule\Manager as Capsule;
+use Illuminate\Events\Dispatcher;
 
 class App
 {
-    private static DB $db;
     private Config $config;
 
     public function __construct(
@@ -23,23 +23,28 @@ class App
     ) {
     }
 
+    public function initDb(array $config)
+    {
+        $capsule = new Capsule;
+
+        $capsule->addConnection($config);
+        $capsule->setEventDispatcher(new Dispatcher($this->container));
+        $capsule->setAsGlobal();
+        $capsule->bootEloquent();
+    }
+
     public function boot(): static
     {
         $dotenv = Dotenv::createImmutable(dirname(__DIR__));
         $dotenv->load();
 
         $this->config = new Config($_ENV);
-        static::$db = new DB($this->config->db ?? []);
+        $this->initDB($this->config->db);
 
-        $this->container->set(PaymentGatewayServiceInterface::class, PaymentGatewayService::class);
-        $this->container->set(MailerInterface::class, fn() => new CustomMailer($this->config->mailer['dsn']));
+        $this->container->bind(PaymentGatewayServiceInterface::class, PaymentGatewayService::class);
+        $this->container->bind(MailerInterface::class, fn() => new CustomMailer($this->config->mailer['dsn']));
 
         return $this;
-    }
-
-    public static function db(): DB
-    {
-        return static::$db;
     }
 
     public function run()

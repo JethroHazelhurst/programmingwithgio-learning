@@ -8,7 +8,8 @@
         "doctrine/orm": "^2.20",
         "symfony/cache": "^6.4",
         "doctrine/migrations": "^3.9",
-        "illuminate/database": "^10.49"
+        "illuminate/database": "^10.49",
+        "illuminate/events": "^10.49"
     },
     "autoload": {
         "psr-4": {
