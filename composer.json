@@ -9,7 +9,8 @@
         "symfony/cache": "^6.4",
         "doctrine/migrations": "^3.9",
         "illuminate/database": "^10.49",
-        "illuminate/events": "^10.49"
+        "illuminate/events": "^10.49",
+        "guzzlehttp/guzzle": "^7.14"
     },
     "autoload": {
         "psr-4": {

@@ -5,25 +5,22 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Attributes\Get;
+use App\Contracts\EmailValidationInterface;
 
 class CurlController
 {
+    public function __construct(private EmailValidationInterface $emailValidationService)
+    {
+    }
+
     #[Get('/curl')]
     public function index()
     {
-        $handle = curl_init();
+        $email  = 'test@test.com';
+        $result = $this->emailValidationService->verify($email);
 
-        $url = 'https://example.com';
-
-        curl_setopt($handle, CURLOPT_URL, $url);
-        curl_setopt($handle, CURLOPT_RETURNTRANSFER, true);
-
-        $content = curl_exec($handle);
-
-        if ($error = curl_error($handle)) {
-            // do something
-        }
-
-        echo strlen($content);
+        echo '<pre>';
+        print_r($result);
+        echo '</pre>';
     }
 }

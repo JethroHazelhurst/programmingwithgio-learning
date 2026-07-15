@@ -4,13 +4,16 @@ declare(strict_types = 1);
 
 namespace App;
 
+use App\Contracts\EmailValidationInterface;
 use App\Exceptions\RouteNotFoundException;
+use App\Services\Emailable\EmailValidationService;
 use App\Services\PaymentGatewayService;
 use App\Services\PaymentGatewayServiceInterface;
 use Dotenv\Dotenv;
 use Illuminate\Container\Container;
 use Illuminate\Database\Capsule\Manager as Capsule;
 use Illuminate\Events\Dispatcher;
+use Symfony\Component\Mailer\MailerInterface;
 
 class App
 {
@@ -43,6 +46,7 @@ class App
 
         $this->container->bind(PaymentGatewayServiceInterface::class, PaymentGatewayService::class);
         $this->container->bind(MailerInterface::class, fn() => new CustomMailer($this->config->mailer['dsn']));
+        $this->container->bind(EmailValidationInterface::class, fn() => new EmailValidationService($this->config->apiKeys['emailable']));
 
         return $this;
     }
