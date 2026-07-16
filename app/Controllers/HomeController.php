@@ -14,9 +14,9 @@ use App\View;
 
 class HomeController
 {
-    public function __construct(private InvoiceService $invoice)
-    {
-    }
+    // public function __construct(private InvoiceService $invoice)
+    // {
+    // }
 
     #[Get('/')]
     #[Route('/home', HttpMethod::Head)]
