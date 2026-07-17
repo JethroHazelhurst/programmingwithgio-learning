@@ -10,7 +10,9 @@
         "doctrine/migrations": "^3.9",
         "illuminate/database": "^10.49",
         "illuminate/events": "^10.49",
-        "guzzlehttp/guzzle": "^7.14"
+        "guzzlehttp/guzzle": "^7.14",
+        "twig/twig": "^3.0",
+        "twig/intl-extra": "^3.26"
     },
     "autoload": {
         "psr-4": {

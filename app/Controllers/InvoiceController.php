@@ -7,18 +7,33 @@ namespace App\Controllers;
 use App\Attributes\Get;
 use App\Enums\InvoiceStatus;
 use App\Models\Invoice;
-use App\View;
+use Twig\Environment as Twig;
 
 class InvoiceController
 {
-    #[Get('/invoices')]
-    public function index(): View
+    public function __construct(private Twig $twig)
     {
-        $invoices = Invoice::query()->get()->toArray();
+    }
 
-        var_dump($invoices);
+    #[Get('/invoices')]
+    public function index(): string
+    {
+        // xdebug_info();
 
-        return View::make('invoices/index', [
+        $invoices = Invoice::query()
+           ->where('status', InvoiceStatus::Paid)
+           ->get()
+           ->map(
+               fn(Invoice $invoice) => [
+                   'invoiceNumber' => $invoice->invoice_number,
+                   'amount'        => $invoice->amount,
+                   'status'        => $invoice->status->toString(),
+                   'dueDate'       => $invoice->due_date->toDateTimeString(),
+               ]
+           )
+           ->toArray();
+
+        return $this->twig->render('invoices/index.twig',[
             'invoices' => $invoices
         ]);
     }
