@@ -1,1 +1,1 @@
-*/2 * * * * php /var/www/scripts/email.php >> /var/log/cron/crong.log 2>&1
+# */2 * * * * php /var/www/scripts/email.php >> /var/log/cron/crong.log 2>&1
