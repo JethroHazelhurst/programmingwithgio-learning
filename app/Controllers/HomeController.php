@@ -22,7 +22,16 @@ class HomeController
     #[Route('/home', HttpMethod::Head)]
     public function index(): View
     {
-        return View::make('index');
+        $var = 123;
+
+        if ($var === 321) {
+            echo "true";
+            die;
+        }
+
+        return View::make('index', [
+            'var' => $var
+        ]);
     }
 
     #[Post('/', 'post')]
