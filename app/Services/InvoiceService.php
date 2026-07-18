@@ -4,28 +4,24 @@ declare(strict_types = 1);
 
 namespace App\Services;
 
+use App\Entity\Invoice;
+use App\Enums\InvoiceStatus;
+use Doctrine\ORM\EntityManager;
+
 class InvoiceService
 {
-    public function __construct(
-        private SalesTaxService $salesTaxService,
-        private PaymentGatewayServiceInterface $gatewayService,
-        private EmailService $emailService
-    ) {
-    }
-    public function process(array $customer, float $amount)
+    public function __construct(private EntityManager $em)
     {
-        // 1. calculate sales tax
-        $tax = $this->salesTaxService->calculate($amount, $customer);
+    }
 
-        // 2. process invoice
-        if (! $this->gatewayService->charge($customer, $amount, $tax)) {
-            return false;
-        }
-
-        // 3. send receipt
-        $this->emailService->send($customer, 'receipt');
-
-        // return "Invoice created";
-        return true;
+    public function getPaidInvoices(): array
+    {
+        return $this->em->createQueryBuilder()
+                        ->select('i')
+                        ->from(Invoice::class, 'i')
+                        ->where('i.status = :status')
+                        ->setParameter('status', InvoiceStatus::Paid)
+                        ->getQuery()
+                        ->getArrayResult();
     }
 }

@@ -1,18 +1,18 @@
 {
     "require": {
+        "php": "^8.1",
         "ext-pdo": "*",
         "vlucas/phpdotenv": "^5.3",
-        "psr/container": "^2.0",
-        "symfony/mailer": "^6.4",
         "doctrine/dbal": "^3.2",
         "doctrine/orm": "^2.20",
         "symfony/cache": "^6.4",
         "doctrine/migrations": "^3.9",
-        "illuminate/database": "^10.49",
-        "illuminate/events": "^10.49",
-        "guzzlehttp/guzzle": "^7.14",
         "twig/twig": "^3.0",
-        "twig/intl-extra": "^3.26"
+        "twig/intl-extra": "^3.26",
+        "slim/slim": "4.*",
+        "slim/psr7": "^1.8",
+        "slim/twig-view": "^3.4",
+        "php-di/php-di": "^7.1"
     },
     "autoload": {
         "psr-4": {
