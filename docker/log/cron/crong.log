@@ -638,3 +638,18 @@ Fatal error: Uncaught Error: Class "App\Container" not found in /var/www/scripts
 Stack trace:
 #0 {main}
   thrown in /var/www/scripts/email.php on line 11
+
+Fatal error: Uncaught Error: Class "App\Container" not found in /var/www/scripts/email.php:11
+Stack trace:
+#0 {main}
+  thrown in /var/www/scripts/email.php on line 11
+
+Fatal error: Uncaught Error: Class "App\Container" not found in /var/www/scripts/email.php:11
+Stack trace:
+#0 {main}
+  thrown in /var/www/scripts/email.php on line 11
+
+Fatal error: Uncaught Error: Class "App\Container" not found in /var/www/scripts/email.php:11
+Stack trace:
+#0 {main}
+  thrown in /var/www/scripts/email.php on line 11

@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: always
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+  nginx:
+    image: nginx:1.19-alpine
+    restart: always
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www
+      - ./docker/nginx:/etc/nginx/conf.d
+  db:
+    image: mysql:8.0
+    volumes:
+      - ./docker/storage/mysql:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+
+  mailhog:
+    image: mailhog/mailhog
+    restart: always
+    logging:
+      driver: "none"
+    ports:
+     - "8025:8025"
+     - "1025:1025"
+
+  cron:
+    build: ./docker/cron
+    volumes:
+      - ./:/var/www
+      - ./docker/log/cron:/var/log/cron
